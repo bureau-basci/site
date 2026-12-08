@@ -33,6 +33,11 @@ body {
     --hdr-pad:  clamp(8px, 1.389vw, 20px);    /* marge haut/bas du bandeau */
     --hdr-gap:  clamp(6px, 1.042vw, 15px);    /* espace entre le logo et la 1re image */
     --hdr-h:    calc(var(--logo-h) + 2 * var(--hdr-pad));   /* hauteur totale du bandeau */
+
+    /* Textes des projets : même principe, ils rétrécissent avec la fenêtre */
+    --titre-size: clamp(12px, 1.042vw, 15px); /* titres des projets */
+    --info-size:  clamp(9px, 0.833vw, 12px);  /* texte info des projets */
+    --info-larg:  clamp(260px, 26.4vw, 380px); /* largeur max du texte info */
 }
 
 .main-header {
@@ -147,7 +152,7 @@ body {
 .project-title {
     font-family: "acumin-pro-wide", "Acumin Wide Pro", sans-serif;
     color: rgb(4, 58, 34);        /* Texte noir */
-    font-size: 15px;       /* Taille réglable */
+    font-size: var(--titre-size); /* se règle en haut du fichier (--titre-size) */
     font-weight: 600;      /* Bien gras */
     text-transform: lowercase; /* Tout en minuscules */
     letter-spacing: -0.01em;
@@ -169,11 +174,11 @@ body {
 .project-details {
     display: none;        /* Caché par défaut */
     text-align: left;     
-    max-width: 380px;     
+    max-width: var(--info-larg); /* se règle en haut du fichier (--info-larg) */     
     margin: 0 auto;       
     background-color: #ffffff;
     font-family: "acumin-pro-wide", "Acumin Wide Pro", sans-serif;
-    font-size: 12px;      
+    font-size: var(--info-size); /* se règle en haut du fichier (--info-size) */      
     line-height: 1.4;     /* interligne du texte projet (ordinateur) */
     color: rgb(4, 58, 34);
     box-sizing: border-box;
