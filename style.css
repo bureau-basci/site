@@ -1,0 +1,662 @@
+/* -- Reset de base -- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "acumin-pro-wide", "Acumin Wide Pro", "Acumin Pro Wide", system-ui, sans-serif;
+    background-color: white;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Fais la même chose pour le header */
+.nav-item, .logo {
+    font-family: "acumin-pro-wide", "Acumin Wide Pro", system-ui, sans-serif;
+    text-transform: lowercase;
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+}
+
+/* -- 1. Mise en page du Header -- */
+.main-header {
+    display: flex;
+    justify-content: space-between; /* Espace entre les 3 éléments */
+    align-items: center; /* Centre verticalement */
+    padding: 20px 5vw; /* 5% de marge à gauche/droite */
+    position: fixed; /* Reste collé en haut */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: transparent; 
+    z-index: 100; /* Passe au-dessus du reste */
+}
+
+/* -- Style du Logo SVG -- */
+.logo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-svg {
+    height: 30px; /* Ajuste cette hauteur en pixels selon tes goûts pour qu'il soit bien proportionné */
+    width: auto;  /* Permet de garder les proportions de ton logo automatiquement */
+    transition: opacity 0.3s ease;
+}
+/* -- 2. Grille Asymétrique "InDesign" -- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr); /* 12 colonnes comme sur InDesign */
+    grid-gap: 3vw; /* Grands espacements variables entre les blocs */
+    padding: 4vw 8vw 100px; /* marge haute = sous le header ; marges blanches autour du site */
+    margin-top: 0;
+}
+
+.grid-item {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* S'assure que l'image garde ses proportions d'origine sans être coupée */
+.grid-item img {
+    width: 100%;
+    height: auto; 
+    object-fit: contain; /* L'image s'affiche ENTIÈREMENT, jamais déformée */
+    display: block;
+}
+
+/* -- PLACEMENT DESKTOP (selon la maquette BB_Gabarit_site_2) --
+   Chaque projet est repéré par son id : on peut changer l'ordre dans
+   index.html sans rien casser.
+   Tous les projets partent du même point (haut de la grille) puis se
+   positionnent indépendamment les uns des autres :
+   - grid-column : début / fin (de 1 à 13) → position horizontale + largeur
+   - margin-top  : distance depuis le haut de la grille (en vw) → position verticale
+   Modifier un projet ne déplace donc jamais les autres. */
+@media (min-width: 701px) {
+    .grid-container > .grid-item { grid-row: 1; align-self: start; }
+
+    #saint-ouen     { grid-column: 2 / 9;   margin-top: 0vw; }
+    #woluwe         { grid-column: 10 / 13;  margin-top: 18vw; }
+    #epinay         { grid-column: 1 / 6;   margin-top: 48vw; }
+    #pantin         { grid-column: 6 / 10;  margin-top: 34vw; }
+    #reims          { grid-column: 7 / 12;  margin-top: 76vw; }
+    #massy-tennis   { grid-column: 2 / 7;   margin-top: 90vw; }
+    #europan        { grid-column: 8 / 13;  margin-top: 110vw; }
+    #versailles-mj  { grid-column: 3 / 8;   margin-top: 122vw; }
+    #medicis        { grid-column: 1 / 5;   margin-top: 152vw; }
+    #meaux          { grid-column: 5 / 10;  margin-top: 160vw; }
+    #ivry           { grid-column: 10 / 13; margin-top: 172vw; }
+    #atome          { grid-column: 2 / 7;   margin-top: 196vw; }
+    #massy-foot     { grid-column: 8 / 12;  margin-top: 214vw; }
+    #versailles-rs  { grid-column: 3 / 8;   margin-top: 224vw; }
+}
+
+/* --- Débordement spécifique : Ivry --- */
+#ivry.overflow-effect {
+    overflow: visible;
+    z-index: 5;
+}
+#ivry.overflow-effect .image-wrapper {
+    overflow: visible;
+}
+#ivry.overflow-effect .image-wrapper img {
+    width: 150%;
+    height: auto;
+    max-width: none;
+    object-fit: contain;
+    top: 0%;
+    left: 0%;
+}
+
+/* -- Style du texte sous l'image au survol (Style exact capture) -- */
+
+/* Le bloc qui contient le texte */
+.project-info {
+    width: 100%;
+    padding-top: 15px;    /* Espace entre l'image et le texte */
+    padding-bottom: 25px; /* Espace avant le projet suivant */
+    text-align: center;   /* Centre le texte sous l'image */
+    
+    /* Effet de survol : caché par défaut */
+    opacity: 0;
+    transition: opacity 0.3s ease; 
+}
+
+/* Le style de ta typo */
+.project-title {
+    font-family: "acumin-pro-wide", "Acumin Wide Pro", sans-serif;
+    color: rgb(4, 58, 34);        /* Texte noir */
+    font-size: 15px;       /* Taille réglable */
+    font-weight: 600;      /* Bien gras */
+    text-transform: lowercase; /* Tout en minuscules */
+    letter-spacing: -0.01em;
+    margin: -10px;
+}
+
+/* L'action : Quand on survole le projet, le texte apparaît */
+@media (hover: hover) {
+    .grid-item:hover .project-info {
+        opacity: 1;
+    }
+}
+
+.grid-item img {
+    transition: transform 0.5s ease;
+}
+
+/* --- info technique projet --- */
+.project-details {
+    display: none;        /* Caché par défaut */
+    text-align: left;     
+    max-width: 380px;     
+    margin: 0 auto;       
+    background-color: #ffffff;
+    font-family: "acumin-pro-wide", "Acumin Wide Pro", sans-serif;
+    font-size: 12px;      
+    line-height: 1.4;     /* interligne du texte projet (ordinateur) */
+    color: rgb(4, 58, 34);
+    box-sizing: border-box;
+    padding: 15px 0;        /* Un peu d'espace autour du texte */
+}
+
+/* Style des mots en gras (programme, moa, lieu...) */
+.project-details strong {
+    font-weight: 600;
+    margin-right: 5px;    
+}
+
+/* Supprime les marges par défaut des paragraphes pour coller au modèle */
+.project-details p {
+    margin: 4px 0;
+}
+
+/* --- Wrapper qui verrouille la taille de la case --- */
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden; /* par défaut : l'image ne déborde jamais */
+}
+
+.image-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* ==========================================================
+   SYSTÈME DE CHEVAUCHEMENT DYNAMIQUE AU CLIC
+   ========================================================== */
+
+/* On force le texte à flotter de manière absolue au centre de sa case */
+.grid-item.show-text .project-details {
+    display: block !important;
+    position: absolute !important;
+    top: 60% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important; /* Centrage parfait horizontal et vertical */
+    width: 100% !important;
+    max-width: 380px !important;
+    z-index: 100 !important; /* Passe au-dessus du wrapper transparent */
+    background-color: transparent !important; /* Évite les blocs blancs qui cachent le fond */
+}
+
+/* On maintient le wrapper transparent pour verrouiller la grille */
+.grid-item.show-text .image-wrapper {
+    display: block !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important; /* Empêche de bloquer les clics sur le texte */
+}
+
+/* Quand le projet passe en mode chevauchement */
+.grid-item.overflow-effect {
+    z-index: 99 !important; /* Passe au-dessus des projets voisins */
+}
+
+.grid-item.overflow-effect .image-wrapper {
+    overflow: visible !important; /* Autorise l'image à déborder du cadre fixe */
+}
+
+.grid-item.overflow-effect .image-wrapper img {
+    /* 1. On garde la hauteur bloquée sur la case d'origine */
+    height: 100% !important;
+    width: auto !important;
+    max-width: none !important;
+    
+    /* 2. Centrage horizontal parfait par rapport à la case */
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important; /* Décale l'image de la moitié de sa propre largeur vers la gauche */
+    
+    /* 3. Sécurité anti-débordement de l'écran pour garder tes marges blanches de 8vw */
+    max-width: calc(84vw) !important; /* Empêche physiquement le plan d'aller toucher les bords extrêmes du site */
+
+    transition: none !important;
+}
+
+/* --- CAS SPÉCIFIQUE : DÉBORDEMENT EN HAUTEUR (PORTRAIT) --- */
+
+/* Si tu veux qu'un projet déborde en hauteur, tu lui ajouteras la classe "overflow-hauteur" en plus dans ton HTML */
+.grid-item.overflow-effect.overflow-hauteur .image-wrapper img {
+    width: 100% !important;       /* On la bloque sur la largeur de la case */
+    height: auto !important;      /* La hauteur est libre de dépasser ! */
+    max-height: none !important;  /* Autorise le débordement vertical */
+    
+    position: absolute !important;
+    left: 0 !important;
+    top: 50% !important;          /* On la centre verticalement */
+    transform: translateY(-50%) !important; /* Déborde de façon égale en haut et en bas */
+}
+/* --- DÉBORDEMENT D'UNE IMAGE PRÉCISE (ordinateur uniquement) ---
+   Dans index.html : data-debord="5" (numéro de l'image) et
+   data-debord-taille="150" (largeur de l'image en % de la case).
+   L'image grandit autour du centre de sa case et passe devant les voisines. */
+@media (min-width: 701px) {
+    .grid-item.debord-image {
+        z-index: 99;
+    }
+    .grid-item.debord-image .image-wrapper {
+        overflow: visible;
+    }
+    .grid-item.debord-image .image-wrapper img {
+        width: var(--debord-taille, 150%);
+        height: auto;
+        max-width: none;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* ==========================================================
+   PAGE BUREAU
+   ========================================================== */
+
+.bureau-page {
+    padding: 85px 0vw 80px;
+    color: rgb(4, 58, 34);
+    min-height: 100vh;
+}
+
+
+/* ----------------------------------------------------------
+   PHOTO
+   ---------------------------------------------------------- */
+
+.bureau-photo {
+    width: 40%;
+    cursor: pointer;    
+}
+
+.bureau-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ----------------------------------------------------------
+   À PROPOS
+   ---------------------------------------------------------- */
+
+.bureau-about {
+    width: 36%;
+    margin-left: 44%;
+    margin-top: -100px;
+}
+
+.bureau-about h1,
+.bureau-block h2 {
+    font-family: "acumin-pro-wide", "Acumin Wide Pro", sans-serif;
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 600;
+    text-transform: lowercase;
+    margin: 0 0 10px;
+}
+
+.bureau-about p,
+.bureau-block p {
+    font-family: "acumin-pro-wide", "Acumin Wide Pro", sans-serif;
+    font-size: 15px;
+    line-height: 1.20;
+    font-weight: 400;
+    margin: 0 0 18px;
+}
+/* ----------------------------------------------------------
+   PARTIE BASSE
+   ---------------------------------------------------------- */
+.bureau-lower {
+    display: grid;
+    grid-template-columns: 45% 36%;
+    column-gap: 4%;
+    margin-left: 15%;
+    margin-top: 70px;
+}
+.bureau-team {
+    width: 100%;
+}
+.bureau-right {
+    width: 100%;
+    margin-top: 150px;
+    margin-left: 15%;
+}
+.bureau-small {
+    margin-top: 10px;
+}
+
+/* ----------------------------------------------------------
+   LIENS
+   ---------------------------------------------------------- */
+.bureau-block a {
+    color: rgb(4, 58, 34);
+}
+
+/* ----------------------------------------------------------
+   MOBILE
+   ---------------------------------------------------------- */
+@media (max-width: 700px) {
+
+    .bureau-page {
+        padding: 75px 6vw 60px;
+    }
+
+    .bureau-photo {
+        width: 100%;
+    }
+
+    .bureau-about {
+        width: 88%;
+        margin-left: 8%;
+        margin-top: 25px;
+    }
+
+    .bureau-about p,
+    .bureau-block p {
+        font-size: 12px;
+        line-height: 1.15;
+    }
+
+    .bureau-lower {
+        display: block;
+        margin-left: 8%;
+        margin-top: 70px;
+    }
+
+    .bureau-team,
+    .bureau-right {
+        width: 88%;
+    }
+
+    .bureau-right {
+        margin-top: 60px;
+    }
+}
+
+/* ==========================================================
+   MOBILE — PAGE PROJETS
+   ==========================================================
+
+   TOUT SE RÈGLE DANS LE BLOC « RÉGLAGES PAR PROJET » CI-DESSOUS.
+   Une ligne = un projet. Quatre réglages possibles :
+
+   --ordre    position du projet dans la page mobile (1 = en haut).
+              Pour changer l'ordre, il suffit de changer les numéros
+              (l'ordre de la version web n'est pas touché).
+
+   --col      largeur ET emplacement, sur une grille de 12 colonnes
+              (début / fin). Valeurs toutes prêtes :
+
+                                  à gauche   centré    à droite
+                pleine largeur     1 / 13     1 / 13    1 / 13
+                grand  (10 col.)   1 / 11     2 / 12    3 / 13
+                moyen  (8 col.)    1 / 9      3 / 11    5 / 13
+                petit  (6 col.)    1 / 7      4 / 10    7 / 13
+                très petit (4)     1 / 5      5 / 9     9 / 13
+
+   --mt       décalage vers le bas (ex. 12vw). Optionnel.
+
+   --deborde  1 = quand on fait défiler les images, une image plus
+              large que la case peut s'étendre jusqu'à toute la
+              largeur de l'écran (comme sur la version web).
+              0 = l'image reste dans sa case. Optionnel (0 par défaut).
+
+   DEUX PROJETS CÔTE À CÔTE :
+   - ils doivent se suivre dans l'ordre (ex. 4 et 5) ;
+   - celui de GAUCHE a le plus petit numéro ;
+   - leurs colonnes ne doivent pas se chevaucher
+     (ex. 1 / 7 puis 7 / 13, ou 1 / 6 puis 7 / 13) ;
+   - ajouter un --mt à l'un des deux pour le décaler en hauteur.
+   ---------------------------------------------------------- */
+
+@media (max-width: 700px) {
+
+    /* --- RÉGLAGES PAR PROJET (à modifier à volonté) --- */
+    #saint-ouen    { --ordre: 1;  --col: 1 / 13;                 --deborde: 1; }
+    #woluwe        { --ordre: 2;  --col: 5 / 13;                 --deborde: 1; }
+    #epinay        { --ordre: 3;  --col: 1 / 11; }
+    #pantin        { --ordre: 4;  --col: 1 / 7; }                
+    #massy-tennis  { --ordre: 6;  --col: 2 / 11; }
+    #reims         { --ordre: 7;  --col: 1 / 13; }
+    #europan       { --ordre: 5;  --col: 7 / 13; --mt: 30vw; }
+    #versailles-mj { --ordre: 9;  --col: 4 / 13; }
+    #medicis       { --ordre: 8;  --col: 1 / 9; }
+    #meaux         { --ordre: 10; --col: 3 / 11; }
+    #ivry          { --ordre: 11; --col: 6 / 12;                 --deborde: 1; }
+    #atome         { --ordre: 12; --col: 1 / 9; }
+    #massy-foot    { --ordre: 13; --col: 6 / 13;    --deborde: 1; }
+    #versailles-rs { --ordre: 14; --col: 3 / 11; }
+
+
+    /* ------ (pas besoin de toucher à ce qui suit) ------ */
+
+    /* --- Grille : aucune marge latérale --- */
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        column-gap: 3vw;        /* espace entre deux projets côte à côte */
+        row-gap: 4vw;          /* espace vertical entre les projets */
+        align-items: start;
+        padding: 65px 0 50px;
+        margin-top: 0;
+    }
+
+    .grid-container > .grid-item {
+        display: block;
+        width: 100%;
+        order: var(--ordre, 99);
+        grid-column: var(--col, 1 / 13);
+        margin-top: var(--mt, 0);
+        margin-bottom: 0;
+    }
+
+    /* --- Défilement des images : l'image est centrée dans sa case
+           (sa taille et sa position sont calculées par script.js) --- */
+    .grid-container .image-wrapper {
+        overflow: visible !important;
+    }
+    .grid-item.mobile-deborde {
+        z-index: 20;            /* l'image qui déborde passe devant ses voisins */
+    }
+
+    /* --- Titres sous les images --- */
+    .project-info {
+        opacity: 1;
+        padding: 8px 6px 4px;
+        width: 100%;
+    }
+
+    .project-title {
+        margin: 0 !important;
+        font-size: 12px;
+        letter-spacing: normal;
+        line-height: 1.2;
+    }
+
+    /* --- Texte du projet ---
+       L'image est masquée et le texte se pose à sa place. Sa largeur et
+       sa position exactes sont calculées par script.js (« placerTexte ») :
+       il reste dans l'écran, ne passe jamais sur un projet voisin, et si
+       le texte est plus haut que l'image, la case s'agrandit le temps
+       de le lire. Les valeurs ci-dessous ne servent qu'en secours. */
+    .grid-item.show-text .project-details {
+        position: absolute !important;
+        top: 60% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: 50vw !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+
+    .project-details {
+        max-width: none;
+        padding: 16px 0;
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    .project-details p {
+        margin: 2px 0;
+    }
+
+    /* --- Header mobile --- */
+    .main-header {
+        padding: 12px 6vw;
+    }
+
+    .logo-svg {
+        height: 19px;
+    }
+
+    .nav-item {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================================
+   PAGE INDEX (liste.html) — liste des projets
+   ========================================================== */
+
+/* le bandeau du haut devient blanc pour que la liste passe dessous proprement */
+.page-liste .main-header {
+    background: white;
+}
+.nav-item.actif {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.liste-page {
+    padding: 95px 5vw 80px;          /* même marge latérale que le bandeau */
+    color: rgb(4, 58, 34);
+}
+
+.liste-projets {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;             /* les colonnes gardent leur largeur */
+    font-family: "acumin-pro-wide", "Acumin Wide Pro", sans-serif;
+    font-size: 12px;                 /* taille du texte de la liste */
+    line-height: 1.2;
+}
+
+/* largeur de chaque colonne (total = 100 %) */
+.liste-projets th:nth-child(1) { width: 14%; }   /* projet */
+.liste-projets th:nth-child(2) { width: 22%; }   /* programme */
+.liste-projets th:nth-child(3) { width: 12%; }   /* moa */
+.liste-projets th:nth-child(4) { width: 11%; }   /* lieu */
+.liste-projets th:nth-child(5) { width: 9%;  }   /* surface */
+.liste-projets th:nth-child(6) { width: 7%;  }   /* coût */
+.liste-projets th:nth-child(7) { width: 5%;  }   /* année */
+.liste-projets th:nth-child(8) { width: 9%;  }   /* phase */
+.liste-projets th:nth-child(9) { width: 11%; }   /* mission */
+
+.liste-projets th {
+    text-align: left;
+    font-weight: 600;
+    text-transform: lowercase;
+    padding: 0 20px 10px 0;          /* 20px = espace entre les colonnes */
+    position: sticky;                /* les titres de colonnes restent visibles */
+    top: 70px;                       /* = hauteur du bandeau du haut */
+    background: white;
+}
+
+.liste-projets td {
+    padding: 6px 20px 6px 0;         /* 6px = espace entre les lignes, 20px = entre les colonnes */
+    white-space: nowrap;             /* une seule ligne par projet… */
+    overflow: hidden;
+    text-overflow: ellipsis;         /* …et « … » si le texte est trop long */
+    vertical-align: top;
+}
+
+.liste-projets tbody tr {
+    cursor: pointer;
+}
+
+/* au survol : la ligne passe en gras */
+.liste-projets tbody tr:hover td {
+    font-weight: 600;
+}
+
+/* image qui apparaît au survol, fixée à droite de l'écran */
+.liste-apercu {
+    position: fixed;
+    right: 5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26vw;                     /* taille de l'image */
+    max-height: 70vh;
+    object-fit: contain;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 50;
+}
+.liste-apercu.visible {
+    opacity: 1;
+}
+
+/* --- mobile : on ne garde que projet, lieu et année --- */
+@media (max-width: 700px) {
+    .liste-page {
+        padding: 70px 6vw 60px;
+    }
+    .liste-projets {
+        font-size: 10px;
+    }
+    .liste-projets th:nth-child(n),
+    .liste-projets td:nth-child(n) {
+        display: none;
+    }
+    .liste-projets th:nth-child(1), .liste-projets td:nth-child(1),
+    .liste-projets th:nth-child(4), .liste-projets td:nth-child(4),
+    .liste-projets th:nth-child(7), .liste-projets td:nth-child(7) {
+        display: table-cell;
+    }
+    .liste-projets th:nth-child(1) { width: 45%; }
+    .liste-projets th:nth-child(4) { width: 40%; }
+    .liste-projets th:nth-child(7) { width: 15%; }
+    .liste-projets th {
+        top: 43px;
+    }
+    .liste-apercu {
+        display: none;
+    }
+}
+
+/* page d'accueil : un projet ouvert depuis l'index ne se cache pas sous le bandeau */
+.grid-item {
+    scroll-margin-top: 90px;
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index — bureau basci</title>
+    <link rel="icon" type="image/png" href="images/favicon-2.png">
+    <link rel="apple-touch-icon" href="images/favicon-2.png">
+    <link rel="stylesheet" href="https://use.typekit.net/eza7dxz.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-liste">
+
+<header class="main-header">
+    <a href="bureau.html" class="nav-item">bureau</a>
+    <a href="index.html" class="logo-link">
+        <img src="images/BB_Logo.svg" alt="bureau basci" class="logo-svg">
+    </a>
+    <a href="liste.html" class="nav-item actif">index</a>
+</header>
+
+<main class="liste-page">
+    <!--
+        UNE LIGNE <tr> = UN PROJET, dans l'ordre d'affichage.
+        - data-lien  : où l'on arrive quand on clique (le projet sur la page d'accueil)
+        - data-image : l'image qui apparaît au survol
+        - les 9 cases <td> suivent l'ordre des colonnes ci-dessous
+          (une case peut rester vide : <td></td>).
+          Un texte trop long est coupé par « … » ; il s'affiche en entier
+          quand on laisse la souris dessus.
+        Pour ajouter un projet : copier un bloc <tr>…</tr> et le modifier.
+    -->
+    <table class="liste-projets">
+        <thead>
+        <tr>
+            <th>projet</th>
+            <th>programme</th>
+            <th>moa</th>
+            <th>lieu</th>
+            <th>surface</th>
+            <th>coût</th>
+            <th>année</th>
+            <th>phase</th>
+            <th>mission</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- saint-ouen -->
+        <tr data-lien="index.html#saint-ouen" data-image="images/saint-ouen/saint-ouen-1.webp">
+            <td>saint-ouen</td>
+            <td>rénovation d’un appartement</td>
+            <td>client privé</td>
+            <td>Paris 75017</td>
+            <td>39 m²</td>
+            <td>nc</td>
+            <td>2025</td>
+            <td>livré</td>
+            <td>avec studio le bon</td>
+        </tr>
+        <!-- woluwé saint-lambert -->
+        <tr data-lien="index.html#woluwe" data-image="images/woluwe/woluwe-1.webp">
+            <td>woluwé saint-lambert</td>
+            <td>réhabilitation d'une maison de ville en 3 appartements</td>
+            <td>client privé</td>
+            <td>Woluwé-Saint-Lambert, Bruxelles</td>
+            <td>250m²</td>
+            <td>600€ HT</td>
+            <td></td>
+            <td>chantier en cours</td>
+            <td>mission complète</td>
+        </tr>
+        <!-- les cheminées d'orgemont -->
+        <tr data-lien="index.html#epinay" data-image="images/epinay/epinay-1.webp">
+            <td>les cheminées d'orgemont</td>
+            <td>école maternelle 8 classes et centre de loisirs</td>
+            <td>ville d'Épinay-sur-Seine</td>
+            <td>Épinay-sur-Seine, 93</td>
+            <td>1 320 m² - 1 335 m² extérieur</td>
+            <td>7,3 M € HT</td>
+            <td>2027</td>
+            <td>chantier en cours, livraison en 2027</td>
+            <td>mission complète – Mathilde Bastin chez Lambert Lénack</td>
+        </tr>
+        <!-- pantin -->
+        <tr data-lien="index.html#pantin" data-image="images/pantin/pantin-1.webp">
+            <td>pantin</td>
+            <td>rénovation d’un appartement dans une résidence des années 60 en pierre massive de Fernand Pouillon</td>
+            <td>client privé</td>
+            <td>Pantin, 93</td>
+            <td>64 m²</td>
+            <td>80 000€ HT</td>
+            <td>2025</td>
+            <td>livré</td>
+            <td>avec studio le bon</td>
+        </tr>
+        <!-- massy tennis club -->
+        <tr data-lien="index.html#massy-tennis" data-image="images/massy tennis club/massy-tennis-1.webp">
+            <td>massy tennis club</td>
+            <td>club house, 2 courts de tennis intérieurs, 2 courts de tennis extérieures et un terrain de paddel</td>
+            <td>ville de Massy - Paris Sud Aménagement MOA déléguée</td>
+            <td>Massy, 91</td>
+            <td>1 450 m²</td>
+            <td>1,9 M € HT</td>
+            <td>2025</td>
+            <td>livré en 2025</td>
+            <td>mission complète – Jacinthe Pesci chez Lambert Lénack</td>
+        </tr>
+        <!-- reims -->
+        <tr data-lien="index.html#reims" data-image="images/reims/reims-1.webp">
+            <td>reims</td>
+            <td>modification et rénovation d'une maison de ville</td>
+            <td>client privé</td>
+            <td>Reims</td>
+            <td>100 m²</td>
+            <td>100k € HT</td>
+            <td></td>
+            <td>études en cours</td>
+            <td>mission complète</td>
+        </tr>
+        <!-- géobase 112 - europan 17 -->
+        <tr data-lien="index.html#europan" data-image="images/europan/europan-1.webp">
+            <td>géobase 112 - europan 17</td>
+            <td>reconversion d’une base militaire</td>
+            <td>Europan, scic microville 112</td>
+            <td>Courcy, 51</td>
+            <td>65 ha</td>
+            <td>nc</td>
+            <td>2024</td>
+            <td>concours projet finaliste Europan E17</td>
+            <td>avec studio le bon, studio Mathieu Lucas, posto 7</td>
+        </tr>
+        <!-- versailles cité jardin -->
+        <tr data-lien="index.html#versailles-mj" data-image="images/versailles mj/versailles-mj-1.jpg">
+            <td>versailles cité jardin</td>
+            <td>10 maisons jumelées et 5 maisons en bande</td>
+            <td>Icade Promotion</td>
+            <td>Versailles, Quartier de Gally</td>
+            <td>1 850 m²</td>
+            <td>3,5 M € HT</td>
+            <td>2026</td>
+            <td>chantier en cours, livraison en 2026</td>
+            <td>mission complète – Jacinthe Pesci chez Lambert Lénack</td>
+        </tr>
+        <!-- villa médicis -->
+        <tr data-lien="index.html#medicis" data-image="images/medicis/medicis-1.webp">
+            <td>villa médicis</td>
+            <td>micro-habitat, expérimentation matériaux biosourcés</td>
+            <td>villa médicis</td>
+            <td>Rome</td>
+            <td>4 m²</td>
+            <td>15k €</td>
+            <td>2024</td>
+            <td>concours</td>
+            <td>studio le bon, cru brussels</td>
+        </tr>
+        <!-- meaux -->
+        <tr data-lien="index.html#meaux" data-image="images/meaux/meaux-1.webp">
+            <td>meaux</td>
+            <td>réhabilitation d’un immeuble de 4 logements, aménagement d’un local associatif en rez-de-chaussée</td>
+            <td>client privé</td>
+            <td>Meaux</td>
+            <td>320 m²</td>
+            <td>600k € HT</td>
+            <td></td>
+            <td>études en cours</td>
+            <td>mission complète</td>
+        </tr>
+        <!-- ivry confluences -->
+        <tr data-lien="index.html#ivry" data-image="images/ivry/ivry-1.webp">
+            <td>ivry confluences</td>
+            <td>45 logements sociaux, 38 logements en accession, 2 commerces et 63 places de stationnement</td>
+            <td>Emerige</td>
+            <td>Ivry-sur-Seine, ZAC Ivry Confluences</td>
+            <td>logements 5540m², commerces 230m²</td>
+            <td>13,5 M € HT</td>
+            <td>2024</td>
+            <td>livré en 2024</td>
+            <td>mission complète – Mathilde Bastin chez Lambert Lénack</td>
+        </tr>
+        <!-- domestiquer l'atome -->
+        <tr data-lien="index.html#atome" data-image="images/domestiquer atome/domestique-atome-1.webp">
+            <td>domestiquer l'atome</td>
+            <td>recherche, histoire de l'architecture</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>2016</td>
+            <td>mémoire de master, 1er prix fondation Rémy Butler</td>
+            <td></td>
+        </tr>
+        <!-- massy parc des sports -->
+        <tr data-lien="index.html#massy-foot" data-image="images/massy/massy-1.webp">
+            <td>massy parc des sports</td>
+            <td>pôle football - club house et 2 terrains FFA</td>
+            <td>ville de Massy - Paris Sud Aménagement MOA déléguée</td>
+            <td>Massy, 91</td>
+            <td>3 150 m²</td>
+            <td>7 M € HT</td>
+            <td>2025</td>
+            <td>livré en 2025</td>
+            <td>mission complète – Jacinthe Pesci chez Lambert Lénack</td>
+        </tr>
+        <!-- résidence nouvelle étoile -->
+        <tr data-lien="index.html#versailles-rs" data-image="images/versailles rs/versailles-rs-1.webp">
+            <td>résidence nouvelle étoile</td>
+            <td>résidence sociale nouvelle étoile, accueil pour femmes victimes de violence</td>
+            <td>Icade Promotion pour Versailles Habitat</td>
+            <td>Versailles, Quartier de Gally</td>
+            <td>2 060 m²</td>
+            <td>3,4 M € HT</td>
+            <td>2025</td>
+            <td>livré en 2025</td>
+            <td>mission complète – Jacinthe Pesci chez Lambert Lénack</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- image qui apparaît au survol d'une ligne -->
+    <img class="liste-apercu" alt="">
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
