@@ -18,13 +18,28 @@ body {
     color: black;
     font-weight: 600;
 }
+.nav-item {
+    font-size: var(--nav-size); /* se règle en haut du fichier (--nav-size) */
+}
 
-/* -- 1. Mise en page du Header -- */
+/* -- 1. Mise en page du Header --
+   Le bandeau rétrécit progressivement quand la fenêtre se réduit :
+   taille normale à partir de 1440 px de large, puis tout diminue
+   ensemble jusqu'aux tailles mobiles (minimum).
+   Pour régler : clamp(minimum, taille qui suit l'écran, maximum). */
+:root {
+    --logo-h:   clamp(19px, 2.083vw, 30px);   /* hauteur du logo */
+    --nav-size: clamp(12px, 1.111vw, 16px);   /* taille de « bureau » et « index » */
+    --hdr-pad:  clamp(8px, 1.389vw, 20px);    /* marge haut/bas du bandeau */
+    --hdr-gap:  clamp(6px, 1.042vw, 15px);    /* espace entre le logo et la 1re image */
+    --hdr-h:    calc(var(--logo-h) + 2 * var(--hdr-pad));   /* hauteur totale du bandeau */
+}
+
 .main-header {
     display: flex;
     justify-content: space-between; /* Espace entre les 3 éléments */
     align-items: center; /* Centre verticalement */
-    padding: 20px 5vw; /* 5% de marge à gauche/droite */
+    padding: var(--hdr-pad) 5vw; /* marge haut/bas variable ; 5% de marge à gauche/droite */
     position: fixed; /* Reste collé en haut */
     top: 0;
     left: 0;
@@ -41,7 +56,7 @@ body {
 }
 
 .logo-svg {
-    height: 30px; /* Ajuste cette hauteur en pixels selon tes goûts pour qu'il soit bien proportionné */
+    height: var(--logo-h); /* se règle en haut du fichier (--logo-h) */
     width: auto;  /* Permet de garder les proportions de ton logo automatiquement */
     transition: opacity 0.3s ease;
 }
@@ -50,7 +65,7 @@ body {
     display: grid;
     grid-template-columns: repeat(12, 1fr); /* 12 colonnes comme sur InDesign */
     grid-gap: 3vw; /* Grands espacements variables entre les blocs */
-    padding: 4vw 8vw 100px; /* marge haute = sous le header ; marges blanches autour du site */
+    padding: calc(var(--hdr-pad) + var(--logo-h) + var(--hdr-gap)) 8vw 100px; /* marge haute = sous le bandeau, rétrécit avec lui (--hdr-gap) ; 8vw = marges blanches sur les côtés */
     margin-top: 0;
 }
 
@@ -468,7 +483,7 @@ body {
         column-gap: 3vw;        /* espace entre deux projets côte à côte */
         row-gap: 4vw;          /* espace vertical entre les projets */
         align-items: start;
-        padding: 65px 0 50px;
+        padding: 50px 0 50px;   /* 50px = espace sous le bandeau mobile */
         margin-top: 0;
     }
 
@@ -533,7 +548,7 @@ body {
 
     /* --- Header mobile --- */
     .main-header {
-        padding: 12px 6vw;
+        padding: 14px 6vw 6px;       /* 8px = hauteur du bandeau mobile (marge haut/bas) */
     }
 
     .logo-svg {
@@ -559,7 +574,7 @@ body {
 }
 
 .liste-page {
-    padding: 95px 5vw 80px;          /* même marge latérale que le bandeau */
+    padding: calc(var(--hdr-h) + 25px) 5vw 80px;          /* même marge latérale que le bandeau */
     color: rgb(4, 58, 34);
 }
 
@@ -589,7 +604,7 @@ body {
     text-transform: lowercase;
     padding: 0 20px 10px 0;          /* 20px = espace entre les colonnes */
     position: sticky;                /* les titres de colonnes restent visibles */
-    top: 70px;                       /* = hauteur du bandeau du haut */
+    top: var(--hdr-h);               /* = hauteur du bandeau du haut */
     background: white;
 }
 
@@ -631,7 +646,7 @@ body {
 /* --- mobile : on ne garde que projet, lieu et année --- */
 @media (max-width: 700px) {
     .liste-page {
-        padding: 70px 6vw 60px;
+        padding: 60px 6vw 60px;
     }
     .liste-projets {
         font-size: 10px;
@@ -649,7 +664,7 @@ body {
     .liste-projets th:nth-child(4) { width: 40%; }
     .liste-projets th:nth-child(7) { width: 15%; }
     .liste-projets th {
-        top: 43px;
+        top: 35px;
     }
     .liste-apercu {
         display: none;
